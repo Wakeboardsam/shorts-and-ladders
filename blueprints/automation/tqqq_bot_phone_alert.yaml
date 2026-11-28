@@ -1,0 +1,84 @@
+blueprint:
+  name: TQQQ ladder bot phone alerts
+  description: >-
+    Sends the ladder bot's alerts to your phone. The bot posts each alert to
+    this automation's webhook, and the automation forwards it as a phone
+    notification through the Home Assistant app.
+
+
+    Make one automation from this blueprint for each bot account. The webhook
+    URL to paste into the add-on's Phone notifications section is
+    http://homeassistant.local:8123/api/webhook/ followed by the Webhook ID
+    you choose below.
+  domain: automation
+  source_url: https://github.com/Wakeboardsam/shorts-and-ladders/blob/main/blueprints/automation/tqqq_bot_phone_alert.yaml
+  input:
+    notify_device:
+      name: Phone
+      description: >-
+        The phone (or phones) to alert. Each one needs the Home Assistant app
+        installed and logged in.
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: mobile_app
+    account_label:
+      name: Account label
+      description: >-
+        Shown at the start of every alert title so you can tell accounts
+        apart, for example "1 Roth". Leave empty for no label.
+      default: ""
+      selector:
+        text:
+    tag_prefix:
+      name: Account tag
+      description: >-
+        Keeps each account's alerts separate on the phone. Use account_1 for
+        the first bot add-on, account_2 for the second, and so on.
+      default: account_1
+      selector:
+        text:
+    webhook_id:
+      name: Webhook ID
+      description: >-
+        The secret part of the webhook URL. Make up something long and hard to
+        guess, with letters, numbers and underscores only, for example
+        tqqq_account_1_blue_otter_4821. Use a different one for each account.
+      selector:
+        text:
+
+mode: queued
+max: 20
+
+triggers:
+  - trigger: webhook
+    webhook_id: !input webhook_id
+    allowed_methods:
+      - POST
+    local_only: true
+
+variables:
+  notify_device: !input notify_device
+  account_label: !input account_label
+  tag_prefix: !input tag_prefix
+  devices: >-
+    {{ [notify_device] if notify_device is string else notify_device }}
+  tag_start: >-
+    {{ (tag_prefix | trim ~ '_') if tag_prefix | trim | length > 0 else '' }}
+
+actions:
+  - repeat:
+      for_each: "{{ devices }}"
+      sequence:
+        - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+          continue_on_error: true
+          data:
+            title: >-
+              {{ (account_label | trim ~ ' - ') if account_label | trim | length > 0 else '' }}{{ trigger.json.title | default('Trading Bot') }}
+            message: "{{ trigger.json.message | default('Bot event received.') }}"
+            data:
+              channel: "{{ trigger.json.channel | default('Trading Bot') }}"
+              importance: "{{ trigger.json.importance | default('default') }}"
+              tag: "{{ tag_start }}{{ trigger.json.tag | default('tqqq_bot_status') }}"
+              group: "{{ trigger.json.group | default('trading_bot') }}"

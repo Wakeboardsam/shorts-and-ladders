@@ -182,7 +182,19 @@ Then:
 ### Step 12. Phone alerts (You, with Helper; optional but recommended)
 
 - [ ] Install the **Home Assistant** app on your phone and log in.
-- [ ] With your Helper guiding, create a Home Assistant automation: trigger **Webhook**, action **send a notification to your phone**. Copy its webhook URL.
+- [ ] On a computer on your home network, click this button to add the ready-made phone alert automation (a "blueprint") to Home Assistant:
+
+  [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWakeboardsam%2Fshorts-and-ladders%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Ftqqq_bot_phone_alert.yaml)
+
+  The first time, the page asks for your Home Assistant address: type `http://homeassistant.local:8123`. Then click **Preview**, then **Import blueprint**.
+- [ ] Home Assistant opens **Settings → Automations & scenes → Blueprints**. Click **TQQQ ladder bot phone alerts**, then fill in:
+  - **Phone:** pick your phone from the list. If it is not there, open the Home Assistant app on the phone once and check that you are logged in.
+  - **Account label:** a short name shown at the start of every alert, such as `1 Roth`.
+  - **Account tag:** `account_1` for the first bot add-on, `account_2` for the second, and so on.
+  - **Webhook ID:** make up something long and hard to guess, using letters, numbers and underscores only, such as `tqqq_account_1_blue_otter_4821` (make up your own; do not copy the example). Use a different one for each account.
+- [ ] Click **Save** and give the automation a name, such as `TQQQ Bot Phone Alert 1`.
+- [ ] Your webhook URL is `http://homeassistant.local:8123/api/webhook/` followed by your Webhook ID. With the example above it is `http://homeassistant.local:8123/api/webhook/tqqq_account_1_blue_otter_4821`. Write it down; you paste it in the next step.
+- [ ] If you have more than one bot account, repeat this for each account: on the **Blueprints** page, click the same blueprint again to make another automation, each with its own label, tag and Webhook ID.
 - [ ] In the add-on's **Phone notifications** section: turn on **enabled**, paste the webhook URL, and turn on at least: halts, bridge halt, share mismatch, Gateway login needed, watchdog restart, errors. **Buy refused by IBKR** is already on. Fills are optional.
 - [ ] Save and restart the add-on. Check that the "bot started" alert arrives (if you turned it on).
 
