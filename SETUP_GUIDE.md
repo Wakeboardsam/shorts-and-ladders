@@ -182,8 +182,20 @@ Then:
 ### Step 12. Phone alerts (You, with Helper; optional but recommended)
 
 - [ ] Install the **Home Assistant** app on your phone and log in.
-- [ ] With your Helper guiding, create a Home Assistant automation: trigger **Webhook**, action **send a notification to your phone**. Copy its webhook URL.
-- [ ] In the add-on's **Phone notifications** section: turn on **enabled**, paste the webhook URL, and turn on at least: halts, bridge halt, share mismatch, Gateway login needed, watchdog restart, errors. Fills are optional.
+- [ ] On a computer on your home network, click this button to add the ready-made phone alert automation (a "blueprint") to Home Assistant:
+
+  [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWakeboardsam%2Fshorts-and-ladders%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Ftqqq_bot_phone_alert.yaml)
+
+  The first time, the page asks for your Home Assistant address: type `http://homeassistant.local:8123`. Then click **Preview**, then **Import blueprint**.
+- [ ] Home Assistant opens **Settings → Automations & scenes → Blueprints**. Click **TQQQ ladder bot phone alerts**, then fill in:
+  - **Phone:** pick your phone from the list. If it is not there, open the Home Assistant app on the phone once and check that you are logged in.
+  - **Account label:** a short name shown at the start of every alert, such as `1 Roth`.
+  - **Account tag:** `account_1` for the first bot add-on, `account_2` for the second, and so on.
+  - **Webhook ID:** make up something long and hard to guess, using letters, numbers and underscores only, such as `tqqq_account_1_blue_otter_4821` (make up your own; do not copy the example). Use a different one for each account.
+- [ ] Click **Save** and give the automation a name, such as `TQQQ Bot Phone Alert 1`.
+- [ ] Your webhook URL is `http://homeassistant.local:8123/api/webhook/` followed by your Webhook ID. With the example above it is `http://homeassistant.local:8123/api/webhook/tqqq_account_1_blue_otter_4821`. Write it down; you paste it in the next step.
+- [ ] If you have more than one bot account, repeat this for each account: on the **Blueprints** page, click the same blueprint again to make another automation, each with its own label, tag and Webhook ID.
+- [ ] In the add-on's **Phone notifications** section: turn on **enabled**, paste the webhook URL, and turn on at least: halts, bridge halt, share mismatch, Gateway login needed, watchdog restart, errors. **Buy refused by IBKR** is already on. Fills are optional.
 - [ ] Save and restart the add-on. Check that the "bot started" alert arrives (if you turned it on).
 
 ### Step 13. Go live (You, with Helper)
@@ -216,13 +228,13 @@ Then, once the Helper's technical checks pass and you decide to start trading, t
 - A short pause every night just before midnight is also normal.
 - **When the bot stops or restarts**, its orders stay at IBKR and may fill while it is off. When it starts again it writes those fills to the Sheet, cancels its orders and places fresh ones. You do nothing. IBKR only tells it about today's fills (New York time), so if it was off past midnight and an order filled, it sends a mismatch alert instead: message your Helper.
 - **Sunday evening, about 7:45 pm New York time** (5:45 pm Mountain), the bot adds this week's row to the **Weekly Performance** tab, if you turned that on. The **Dashboard** picks up the new row by itself. You do nothing. If a row is missing, tell your Helper; the Errors tab says why.
-- **Check the Cash Flows tab** now and then for rows marked **Needs review**. Each one is money that came in or went out that the bot's trades do not explain. Pick its **Type** from the dropdown: **Deposit** or **Withdrawal** for money you moved, **Interest** or **Dividend** for a payment from IBKR, or **Other income** for anything else the account earned (such as option premium). Until then the row stays highlighted and is left out of the performance numbers, the Dashboard's **Profit ready to invest** says **Check Cash Flows**, and the weekly row leaves its TWR and XIRR blank. IBKR usually pays a month's interest early in the next month, so expect about one interest row a month.
+- **Check the Cash Flows tab** now and then for rows marked **Needs review**. Each one is money that came in or went out that the bot's trades do not explain. Pick its **Type** from the dropdown: **Deposit** or **Withdrawal** for money you moved, **Interest** or **Dividend** for a payment from IBKR, or **Other income** for anything else the account earned (such as option premium). Until then the row stays highlighted and is left out of the performance numbers, the Dashboard's **Profit ready to invest** says **Check Cash Flows**, and the weekly row leaves its TWR and XIRR blank. **Profit ready to invest** also says **Check shares** when the shares the Tracker holds differ from what IBKR reports. A few minutes after a fill that is normal; if it stays, check the Dashboard's bot status before you inject anything. IBKR usually pays a month's interest early in the next month, so expect about one interest row a month.
 
 ### Rules so the bot stays safe
 
 - **Do not buy or sell TQQQ by hand** in this account, and do not place your own TQQQ orders. The bot will see orders it does not recognize and **stop on purpose** to protect you.
 - **Do not edit** the Sheet's status columns (C and D) or the price columns. Only change the yellow cells (the Config tab, G7, and the yellow rows of the injection ledger). Your Helper can show you how; the amounts and settings are your decision.
-- **Adding or taking out money:** do it on a weekend, with your Helper. Record every deposit or withdrawal on the **Cash Flows** tab (date, amount as a positive number, and Type), so performance numbers stay right. If the bot already added a **Needs review** row for it, change that row's Type instead of adding a second row. Profits you choose to put back into the ladder are not a cash flow; you add those in the injection ledger (your Helper can show you how), only on yellow rows (lots not yet bought), so the shares the bot already holds do not change.
+- **Adding or taking out money:** do it on a weekend, with your Helper. Record every deposit or withdrawal on the **Cash Flows** tab (date, amount as a positive number, and Type), so performance numbers stay right. If the bot already added a **Needs review** row for it, change that row's Type instead of adding a second row. Profits you choose to put back into the ladder are not a cash flow; you add those in the injection ledger (your Helper can show you how), only on yellow rows (lots not yet bought), so the shares the bot already holds do not change. After a withdrawal, the **Ready to invest** column of the injection ledger shows a negative amount: type that negative amount into the yellow cell of the first lot not yet bought, so the ladder plans to spend less and does not buy with money that is no longer there.
 - Leave the little computer **plugged in and on the network**.
 - Never share your passwords, the `.json` key, or screenshots of the Configuration page.
 
