@@ -141,8 +141,8 @@ configuration:
       weekend_pause_end_sunday:
         name: Bot turns back on Sunday at (HH:MM)
         description: >-
-          A Sunday time you can approve the login on your phone, before trading
-          opens at 20:00 New York (18:00 Mountain). Normal is 09:00.
+          A Sunday time you can approve the login on your phone, before the bot
+          places its orders at 20:00 New York (18:00 Mountain). Normal is 09:00.
   reports:
     name: Performance reports
     description: >-
