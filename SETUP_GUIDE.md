@@ -75,7 +75,7 @@ The bot needs its own username and password. Why: IBKR only lets one session per
 - [ ] Helper shares the ladder Sheet template with you.
 - [ ] Open it and click **File → Make a copy**. Save the copy in your own Google Drive. Use **your copy** from now on.
 - [ ] Check it has these tabs: **Dashboard**, **Config**, **TQQQ_Tracker**, **Cash Flows**, **Fills**, **Health**, **Errors**, **Weekly Performance**, **CashInjectionCalc**, **TradingStrategy** and **Holidays**. Do not rename, delete or reorder them, and never insert or delete rows or columns on **TQQQ_Tracker**: the bot reads it by fixed cell positions.
-- [ ] The **Dashboard** tab is the one to look at day to day: bot status, account value, cash generated and how the ladder stands. It only reads the other tabs, so you never type on it. Its **Performance since start** section comes from the latest Sunday row on **Weekly Performance**, so it shows `-` until you turn that report on (Step 10) and the first Sunday row arrives.
+- [ ] The **Dashboard** tab is the one to look at day to day: bot status, account value, cash generated and how the ladder stands. Next to each period's cash generated is that amount as a share of the money you put in, and next to the last 24 hours is how many orders filled. It only reads the other tabs, so you never type on it. Its **Performance since start** section comes from the latest Sunday row on **Weekly Performance**, so it shows `-` until you turn that report on (Step 10) and the first Sunday row arrives.
 - [ ] **Yellow cells are the ones you may change.** Every tab is protected with a warning, so when you edit a cell Google asks "are you sure?". That is normal: click **OK** for yellow cells, **Cancel** for anything else.
 - [ ] Fill in the yellow cells on the **Config** tab. Your Helper can show you where each one is and explain what it does (column C describes each setting); the values are your choice. The template's values are examples only and are not a recommendation.
   - **Account name**: a short name for this account. It shows at the top of TQQQ_Tracker.
@@ -159,7 +159,7 @@ Open the add-on and go to the **Configuration** tab. Start in **practice mode**:
 
 **Performance reports**
 
-- [ ] Weekly Performance row: **on**. Every Sunday evening the bot adds one row to the **Weekly Performance** tab with your returns next to TQQQ, QQQ and the other benchmarks in its headers.
+- [ ] Weekly Performance row: **on**. Every Sunday evening the bot adds one row to the **Weekly Performance** tab with your returns next to TQQQ, QQQ and the other benchmarks in its headers. Its **% More This Week** column shows how much Cash Produced % grew since the week before.
 - [ ] Flag unexplained cash changes: **on**. When money arrives or leaves that the bot's own trades do not explain (a deposit, a withdrawal, a dividend, interest), the bot adds a **Needs review** row to the **Cash Flows** tab for you to label. The row is highlighted until you do.
 - [ ] Helper: if this Sheet was copied from an older one that still has a Weekly Performance script (**Extensions → Apps Script**), remove that script's Sunday trigger, so the bot is the only thing writing that tab.
 
